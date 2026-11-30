@@ -29,6 +29,9 @@ jobs:
       - name: Run scanner
         run: python scanner.py
 
+      - name: HF3 historical recovery
+        run: python v256b_hf3.py
+
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"
