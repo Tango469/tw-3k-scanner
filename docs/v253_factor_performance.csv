@@ -9,26 +9,26 @@ institutional_net_5d_ratio,10,positive,0,0,20,0,,,insufficient_sample
 institutional_net_5d_ratio,10,nonpositive,0,0,20,0,,,insufficient_sample
 institutional_net_5d_ratio,20,positive,0,0,20,0,,,insufficient_sample
 institutional_net_5d_ratio,20,nonpositive,0,0,20,0,,,insufficient_sample
-market_advance_ratio,1,positive,2689,2689,20,1,48.16,0.472,descriptive_only; signal-day known factors; next-session decision
+market_advance_ratio,1,positive,2968,2968,20,1,50.77,0.806,descriptive_only; signal-day known factors; next-session decision
 market_advance_ratio,1,nonpositive,0,0,20,0,,,insufficient_sample
-market_advance_ratio,3,positive,2184,2184,20,1,35.99,-1.187,descriptive_only; signal-day known factors; next-session decision
+market_advance_ratio,3,positive,2348,2348,20,1,39.82,-0.352,descriptive_only; signal-day known factors; next-session decision
 market_advance_ratio,3,nonpositive,0,0,20,0,,,insufficient_sample
-market_advance_ratio,5,positive,1807,1807,20,1,16.38,-6.552,descriptive_only; signal-day known factors; next-session decision
+market_advance_ratio,5,positive,1810,1810,20,1,16.46,-6.535,descriptive_only; signal-day known factors; next-session decision
 market_advance_ratio,5,nonpositive,0,0,20,0,,,insufficient_sample
-market_advance_ratio,10,positive,1536,1536,20,1,14.39,-9.3,descriptive_only; signal-day known factors; next-session decision
+market_advance_ratio,10,positive,1638,1638,20,1,14.71,-9.026,descriptive_only; signal-day known factors; next-session decision
 market_advance_ratio,10,nonpositive,0,0,20,0,,,insufficient_sample
-market_advance_ratio,20,positive,9,9,20,0,,,insufficient_sample
+market_advance_ratio,20,positive,28,28,20,1,10.71,-8.382,descriptive_only; signal-day known factors; next-session decision
 market_advance_ratio,20,nonpositive,0,0,20,0,,,insufficient_sample
 market_return_5d_pct,1,positive,299,299,20,1,19.06,-1.996,descriptive_only; signal-day known factors; next-session decision
-market_return_5d_pct,1,nonpositive,2390,2390,20,1,51.8,0.78,descriptive_only; signal-day known factors; next-session decision
+market_return_5d_pct,1,nonpositive,2669,2669,20,1,54.33,1.119,descriptive_only; signal-day known factors; next-session decision
 market_return_5d_pct,3,positive,298,298,20,1,12.42,-4.726,descriptive_only; signal-day known factors; next-session decision
-market_return_5d_pct,3,nonpositive,1886,1886,20,1,39.71,-0.628,descriptive_only; signal-day known factors; next-session decision
+market_return_5d_pct,3,nonpositive,2050,2050,20,1,43.8,0.284,descriptive_only; signal-day known factors; next-session decision
 market_return_5d_pct,5,positive,297,297,20,1,4.71,-10.432,descriptive_only; signal-day known factors; next-session decision
-market_return_5d_pct,5,nonpositive,1510,1510,20,1,18.68,-5.789,descriptive_only; signal-day known factors; next-session decision
-market_return_5d_pct,10,positive,200,200,20,1,11.0,-8.754,descriptive_only; signal-day known factors; next-session decision
-market_return_5d_pct,10,nonpositive,1336,1336,20,1,14.9,-9.382,descriptive_only; signal-day known factors; next-session decision
+market_return_5d_pct,5,nonpositive,1513,1513,20,1,18.77,-5.77,descriptive_only; signal-day known factors; next-session decision
+market_return_5d_pct,10,positive,265,265,20,1,12.83,-7.711,descriptive_only; signal-day known factors; next-session decision
+market_return_5d_pct,10,nonpositive,1373,1373,20,1,15.08,-9.279,descriptive_only; signal-day known factors; next-session decision
 market_return_5d_pct,20,positive,0,0,20,0,,,insufficient_sample
-market_return_5d_pct,20,nonpositive,9,9,20,0,,,insufficient_sample
+market_return_5d_pct,20,nonpositive,28,28,20,1,10.71,-8.382,descriptive_only; signal-day known factors; next-session decision
 sector_return_5d_pct,1,positive,0,0,20,0,,,insufficient_sample
 sector_return_5d_pct,1,nonpositive,0,0,20,0,,,insufficient_sample
 sector_return_5d_pct,3,positive,0,0,20,0,,,insufficient_sample
