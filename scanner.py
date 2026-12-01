@@ -59,7 +59,7 @@ def fetch_json(url, attempts=4):
             'Accept-Encoding': 'identity', 'Connection': 'close',
         })
         try:
-            with urllib.request.urlopen(request, timeout=90) as response:
+            with urllib.request.urlopen(request, timeout=20) as response:
                 return json.loads(response.read().decode('utf-8-sig'))
         except (http.client.IncompleteRead, http.client.RemoteDisconnected,
                 urllib.error.URLError, TimeoutError, socket.timeout,
@@ -165,6 +165,8 @@ def history_twse(day):
         if any(x in status for x in ('沒有符合條件', '查無資料', '很抱歉', '休市')):
             return [], 'no-session'
         raise ValueError(f'TWSE status {status!r}')
+    if normalized_date(payload.get('date')) != day.isoformat():
+        raise ValueError('TWSE historical response date mismatch')
     return history_table(payload, 'TWSE', day)
 
 
@@ -647,6 +649,9 @@ def main(argv=None):
                         print(f'HF2 price gap unresolved: {market} {day_str}: {status}')
                 except Exception as exc:
                     errors.append(f'HF2 price gap {market} {day_str}: {exc}')
+    latest_by_market={m:max((k[0] for k in indexed if k[1]==m),default='') for m in LATEST}
+    if len(set(latest_by_market.values()))>1:
+        print('HF4 WARNING: market dates differ; do not compare daily signals:',latest_by_market)
     # Backfill newest missing weekdays first, retaining only confirmed successful
     # dates. Failed requests are retried on later runs, not marked as done.
     state_path = ROOT/'data'/'backfill_state.json'
