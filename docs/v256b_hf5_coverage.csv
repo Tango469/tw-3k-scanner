@@ -1,7 +1,7 @@
 ﻿market,date,price_stocks,live_complete,reconstructed_complete,status
-TPEX,2026-10-16,865,0,0,unresolved
-TPEX,2026-10-19,870,0,0,unresolved
-TPEX,2026-10-20,869,0,0,unresolved
+TPEX,2026-10-16,865,0,768,present_not_full_verified
+TPEX,2026-10-19,870,0,768,present_not_full_verified
+TPEX,2026-10-20,869,0,760,present_not_full_verified
 TPEX,2026-10-21,869,0,781,present_not_full_verified
 TPEX,2026-10-22,868,0,787,present_not_full_verified
 TPEX,2026-10-27,872,0,771,present_not_full_verified
@@ -23,8 +23,8 @@ TPEX,2026-11-17,867,781,781,present_not_full_verified
 TPEX,2026-11-18,871,782,782,present_not_full_verified
 TPEX,2026-11-19,876,0,806,present_not_full_verified
 TPEX,2026-11-20,883,0,808,present_not_full_verified
-TPEX,2026-11-23,873,0,0,unresolved
-TPEX,2026-11-24,889,0,0,unresolved
+TPEX,2026-11-23,873,0,800,present_not_full_verified
+TPEX,2026-11-24,889,0,804,present_not_full_verified
 TPEX,2026-11-25,866,780,780,present_not_full_verified
 TPEX,2026-11-26,880,772,772,present_not_full_verified
 TPEX,2026-11-27,862,754,754,present_not_full_verified
