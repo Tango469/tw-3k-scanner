@@ -29,7 +29,7 @@ jobs:
       - name: Run scanner
         run: python scanner.py
 
-      - name: HF3 historical recovery
+      - name: HF6 integrated research
         run: python v256b_hf6.py
 
       - name: Save results
