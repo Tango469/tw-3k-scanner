@@ -32,6 +32,9 @@ jobs:
       - name: HF6 integrated research
         run: python v256b_hf6.py
 
+      - name: V2.6 Phase 1 research
+        run: python v260_research.py
+
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"
