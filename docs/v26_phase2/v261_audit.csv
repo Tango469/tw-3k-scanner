@@ -1,0 +1,12 @@
+﻿check,value
+version,261.1
+freeze,2026-12-08
+run_at,2026-12-09T20:47:03.387889+08:00
+development,15884
+forward_total,583
+forward_added,583
+paired_fixed,23900
+upstream_fixed_pairs,19840
+paired_resolved,26221
+source_latest,2026-12-09
+ledger_sha256,e5e1d4c360ec9a8597c0ebb687371aad64418278368d43fa68e664d224727fd0
