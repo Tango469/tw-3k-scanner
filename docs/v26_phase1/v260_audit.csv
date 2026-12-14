@@ -1,10 +1,10 @@
 check,value
-paired_rows,82335
-eligible_pairs,16564
-unique_dealer_known_pairs,16564
-unique_strength_known_pairs,14539
-dealer_known,18493
-strength_known,15853
-report_rows,1871
+paired_rows,85430
+eligible_pairs,18107
+unique_dealer_known_pairs,18107
+unique_strength_known_pairs,16082
+dealer_known,20156
+strength_known,17516
+report_rows,2184
 mode,retrospective_not_live_forward
 freeze,2026-12-03
