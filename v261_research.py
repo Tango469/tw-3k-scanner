@@ -28,8 +28,11 @@ def run(root=ROOT, now=None):
         s[c]=s[c].where(pd.to_datetime(s[c+'_available_at'],utc=True,errors='coerce')<=cutoff)
     s['dealer']=np.select([s[cols[0]].isna(),s[cols[0]]>0],['unknown','buy'],default='nonbuy'); r=s[cols[1]]; s['strength']=np.select([r.isna(),r<=-.05,r<=0,r<.05],['unknown','sell_strong','nonbuy','buy_weak'],default='buy_strong')
     s=s[KEY+FEATURES]; s['regime2']=s.regime2.fillna('unknown')
-    ledger=o/'v261_forward_ledger.csv'; old=read(ledger) if ledger.exists() else pd.DataFrame(columns=KEY+FEATURES+['captured_at','version'])
-    assert not old.duplicated(KEY).any() and (old.empty or old.version.eq(VERSION).all())
+    ledger=o/'v261_forward_ledger.csv'; old=pd.read_csv(ledger, dtype={'code':str,'version':str}, low_memory=False) if ledger.exists() else pd.DataFrame(columns=KEY+FEATURES+['captured_at','version'])
+    if old.duplicated(KEY).any():
+        raise ValueError(f'Forward ledger duplicate keys: {int(old.duplicated(KEY, keep=False).sum())} rows; ledger preserved')
+    if not old.empty and not old.version.eq(VERSION).all():
+        raise ValueError(f'Forward ledger version mismatch: {old.version.value_counts(dropna=False).to_dict()}; expected {VERSION}; ledger preserved')
     fresh=s[(s.signal_date==today)&(s.signal_date>FREEZE)].copy() if now.hour>=16 else s.iloc[:0].copy()
     fresh=fresh.merge(old[KEY],on=KEY,how='left',indicator=True); fresh=fresh[fresh._merge.eq('left_only')].drop(columns='_merge'); fresh[['dealer','strength']]='unknown'; fresh['captured_at']=now.isoformat(); fresh['version']=VERSION
     old=pd.concat([old,fresh],ignore_index=True); save(old,ledger)
