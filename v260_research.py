@@ -7,7 +7,9 @@ KEY=['market','code','signal_date']
 K=KEY+['horizon']
 FREEZE='2026-12-03'
 
-def read(p,**kw): return pd.read_csv(p,dtype={'code':str},low_memory=False,**kw)
+def read(p,**kw):
+    if not p.exists() and p.name=='v256a_event_trends.csv': p=p.with_suffix('.csv.gz')
+    return pd.read_csv(p,dtype={'code':str},low_memory=False,**kw)
 def run(root=ROOT):
     docs=Path(root)/'docs'; out=docs/'v26_phase1'; out.mkdir(exist_ok=True)
     f=read(docs/'hf6_integrated/v254_event_factors.csv'); t=read(docs/'v256a_event_trends.csv'); p=read(docs/'v256b_trades.csv.gz',usecols=K+['policy','entry_date','exit_date','net_return_pct','fixed_window','status','entry'])
