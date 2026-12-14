@@ -5,10 +5,13 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import numpy as np
 import hashlib
+from v261_live import attach
 ROOT=Path(__file__).resolve().parent
 KEY=['market','code','signal_date']; K=KEY+['horizon']; VERSION='261.1'; FREEZE='2026-12-08'
 FEATURES=['type','stage','liquidity_pass','signal_MA2','signal_MA5','signal_close_above_ma20_pct','signal_ret20','regime2','dealer','strength']
-def read(p,**kw): return pd.read_csv(p,dtype={'code':str},low_memory=False,**kw)
+def read(p,**kw):
+    if not p.exists() and p.name=='v256a_event_trends.csv': p=p.with_suffix('.csv.gz')
+    return pd.read_csv(p,dtype={'code':str},low_memory=False,**kw)
 def save(x,p):
     tmp=p.with_suffix('.tmp'); x.to_csv(tmp,index=False,encoding='utf-8-sig'); tmp.replace(p)
 def classify(m):
@@ -34,8 +37,9 @@ def run(root=ROOT, now=None):
     if not old.empty and not old.version.eq(VERSION).all():
         raise ValueError(f'Forward ledger version mismatch: {old.version.value_counts(dropna=False).to_dict()}; expected {VERSION}; ledger preserved')
     fresh=s[(s.signal_date==today)&(s.signal_date>FREEZE)].copy() if now.hour>=16 else s.iloc[:0].copy()
-    fresh=fresh.merge(old[KEY],on=KEY,how='left',indicator=True); fresh=fresh[fresh._merge.eq('left_only')].drop(columns='_merge'); fresh[['dealer','strength']]='unknown'; fresh['captured_at']=now.isoformat(); fresh['version']=VERSION
-    old=pd.concat([old,fresh],ignore_index=True); save(old,ledger)
+    fresh=fresh.merge(old[KEY],on=KEY,how='left',indicator=True); fresh=fresh[fresh._merge.eq('left_only')].drop(columns='_merge'); fresh=attach(fresh,root,now); fresh['captured_at']=now.isoformat(); fresh['version']=VERSION
+    old=pd.concat([old,fresh],ignore_index=True);
+    if len(fresh) or not ledger.exists(): save(old,ledger)
     hist=s[s.signal_date<=FREEZE].assign(cohort='development'); live=old.assign(cohort='forward_frozen'); x=pd.concat([hist,live],ignore_index=True)
     p=read(d/'v256b_trades.csv.gz',usecols=K+['policy','status','entry_date','exit_date','entry','exit','net_return_pct','fixed_window']); p=p[p.policy.isin(['BASE','TP1R'])]; assert not p.duplicated(K+['policy']).any()
     b=p[p.policy.eq('BASE')].drop(columns='policy'); q=p[p.policy.eq('TP1R')].drop(columns='policy'); z=b.merge(q,on=K,suffixes=('_base','_tp'),validate='one_to_one'); z=x.merge(z,on=KEY,how='left',validate='one_to_many')
@@ -59,5 +63,5 @@ def run(root=ROOT, now=None):
         for dims in [[],['regime2'],['dealer'],['strength'],['trend_gap'],['regime2','dealer'],['regime2','trend_gap']]:
             for k,g in a.groupby(['cohort','market','type','horizon']+dims,dropna=False):
                 e=g[g.eligible]; delta=e.net_return_pct_tp-e.net_return_pct_base; days=e.groupby('signal_date').net_return_pct_tp.mean(); groups.append(dict(zip(['cohort','market','type','horizon']+dims,k),model=model,experiment='|'.join(dims) or 'baseline',events=len(g),resolved_pairs=int(g.paired_resolved.sum()),resolved_tp_mean=g.loc[g.paired_resolved,'net_return_pct_tp'].mean(),n=len(e),days=len(days),base_mean=e.net_return_pct_base.mean(),tp_mean=e.net_return_pct_tp.mean(),paired_delta=delta.mean(),tp_equal_day=days.mean(),tp_win=100*e.net_return_pct_tp.gt(0).mean(),reportable=int(len(e)>=30 and len(days)>=10)))
-    save(pd.DataFrame(groups),o/'v261_performance.csv'); audit=dict(version=VERSION,freeze=FREEZE,run_at=now.isoformat(),development=len(hist),forward_total=len(old),forward_added=len(fresh),paired_fixed=int(valid.sum()),upstream_fixed_pairs=int(fixed.sum()),paired_resolved=int((same&complete).sum()),source_latest=s.signal_date.max(),ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest()); save(pd.DataFrame(audit.items(),columns=['check','value']),o/'v261_audit.csv'); print('V2.6 Phase 2:',audit)
+    save(pd.DataFrame(groups),o/'v261_performance.csv'); audit=dict(version=VERSION,freeze=FREEZE,run_at=now.isoformat(),development=len(hist),forward_total=len(old),forward_added=len(fresh),paired_fixed=int(valid.sum()),upstream_fixed_pairs=int(fixed.sum()),paired_resolved=int((same&complete).sum()),source_latest=s.signal_date.max(),ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest()); audit.update(hotfix='HF2',forward_dealer_known=int(old.dealer.ne('unknown').sum()),forward_strength_known=int(old.strength.ne('unknown').sum()),new_dealer_known=int(fresh.dealer.ne('unknown').sum()),new_strength_known=int(fresh.strength.ne('unknown').sum())); save(pd.DataFrame(audit.items(),columns=['check','value']),o/'v261_audit.csv'); print('V2.6 Phase 2:',audit)
 if __name__=='__main__': run()
