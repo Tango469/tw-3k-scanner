@@ -18,7 +18,7 @@ development,TWSE,paired_fixed_H1,10
 development,TWSE,paired_fixed_H3,10
 development,TWSE,paired_fixed_H5,10
 development,TWSE,paired_fixed_H10,8
-development,TWSE,paired_fixed_H20,4
+development,TWSE,paired_fixed_H20,5
 forward_frozen,TPEX,all,478
 forward_frozen,TPEX,stage_known,478
 forward_frozen,TPEX,waiting,9

@@ -38,6 +38,7 @@ TPEX,2026-12-08,863,763,present_not_full_verified
 TPEX,2026-12-09,859,740,present_not_full_verified
 TPEX,2026-12-11,863,0,unresolved
 TPEX,2026-12-14,869,765,present_not_full_verified
+TPEX,2026-12-15,869,756,present_not_full_verified
 TWSE,2026-10-16,1081,1070,present_not_full_verified
 TWSE,2026-10-19,1082,1076,present_not_full_verified
 TWSE,2026-10-20,1085,1079,present_not_full_verified
@@ -77,3 +78,4 @@ TWSE,2026-12-08,1083,1067,present_not_full_verified
 TWSE,2026-12-09,1086,1066,present_not_full_verified
 TWSE,2026-12-11,1089,1080,present_not_full_verified
 TWSE,2026-12-14,1085,1062,present_not_full_verified
+TWSE,2026-12-15,1080,1053,present_not_full_verified
