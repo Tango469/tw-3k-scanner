@@ -7,7 +7,7 @@ development,TPEX,MA5,5
 development,TPEX,paired_fixed_H1,2
 development,TPEX,paired_fixed_H3,2
 development,TPEX,paired_fixed_H5,2
-development,TPEX,paired_fixed_H10,1
+development,TPEX,paired_fixed_H10,2
 development,TPEX,paired_fixed_H20,1
 development,TWSE,all,8697
 development,TWSE,stage_known,8697
@@ -18,7 +18,7 @@ development,TWSE,paired_fixed_H1,10
 development,TWSE,paired_fixed_H3,10
 development,TWSE,paired_fixed_H5,10
 development,TWSE,paired_fixed_H10,9
-development,TWSE,paired_fixed_H20,6
+development,TWSE,paired_fixed_H20,7
 forward_frozen,TPEX,all,577
 forward_frozen,TPEX,stage_known,577
 forward_frozen,TPEX,waiting,11
