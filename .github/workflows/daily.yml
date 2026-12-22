@@ -12,11 +12,20 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
+      - name: Record workflow timing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "HF4_JOB_STARTED=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at || echo unavailable)
+          echo "HF4_TRIGGER_AT=$created" >> "$GITHUB_ENV"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
