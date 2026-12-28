@@ -1,3 +1,3 @@
 market,target_date,run_at,raw_target,source_rejected,invalid_time,future_availability,eligible_target,available_at_max,new_signals,dealer_known,strength_known
-TWSE,2026-12-25,2026-12-26T01:55:05.119420+08:00,0,0,0,0,0,NaT,0,0,0
-TPEX,2026-12-25,2026-12-26T01:55:05.119420+08:00,0,0,0,0,0,NaT,0,0,0
+TWSE,2026-12-28,2026-12-29T05:39:59.310273+08:00,3150,0,0,0,3150,2026-12-28 11:00:00+00:00,118,108,101
+TPEX,2026-12-28,2026-12-29T05:39:59.310273+08:00,2226,0,0,0,2226,2026-12-28 11:00:00+00:00,98,67,51
