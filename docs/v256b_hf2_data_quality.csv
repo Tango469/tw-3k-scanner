@@ -1,6 +1,4 @@
 ﻿market,date,price_rows,foreign_rows,trust_rows,dealer_rows,status
-TWSE,2026-12-01,1088,1078,1078,1078,present_not_full_verified
-TPEX,2026-12-01,879,781,781,781,present_not_full_verified
 TWSE,2026-12-02,1089,1082,1082,1082,present_not_full_verified
 TPEX,2026-12-02,872,772,772,772,present_not_full_verified
 TWSE,2026-12-03,1088,1073,1073,1073,present_not_full_verified
@@ -39,3 +37,5 @@ TWSE,2026-12-29,1087,1058,1058,1058,present_not_full_verified
 TPEX,2026-12-29,877,744,744,744,present_not_full_verified
 TWSE,2026-12-30,1079,1036,1036,1036,present_not_full_verified
 TPEX,2026-12-30,864,741,741,741,present_not_full_verified
+TWSE,2026-12-31,1080,1053,1053,1053,present_not_full_verified
+TPEX,2026-12-31,871,758,758,758,present_not_full_verified
