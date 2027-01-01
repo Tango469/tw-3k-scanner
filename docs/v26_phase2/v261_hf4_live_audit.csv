@@ -1,3 +1,3 @@
 market,target_date,run_at,raw_target,source_rejected,invalid_time,future_availability,eligible_target,available_at_max,new_signals,dealer_known,strength_known
-TWSE,2026-12-31,2027-01-01T02:57:52.856195+08:00,3159,0,0,0,3159,2026-12-31 11:00:00+00:00,144,137,125
-TPEX,2026-12-31,2027-01-01T02:57:52.856195+08:00,2274,0,0,0,2274,2026-12-31 11:00:00+00:00,150,124,97
+TWSE,2027-01-01,2027-01-02T02:59:59.498913+08:00,0,0,0,0,0,NaT,0,0,0
+TPEX,2027-01-01,2027-01-02T02:59:59.498913+08:00,0,0,0,0,0,NaT,0,0,0
